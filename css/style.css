@@ -83,6 +83,7 @@ input::placeholder { color: var(--muted); opacity: .8; }
 .h2-about { font-size: clamp(20px, 5.4vw, 72px); white-space: nowrap; }
 .about-body { display: flex; flex-direction: column; gap: 40px; min-width: 0; margin-top: clamp(12px, 2vw, 28px); }
 .about-body a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.spotify-link[hidden] { display: none; }
 .spotify-link { display: inline-block; margin-top: 8px; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 figcaption { display: flex; flex-direction: column; gap: 4px; }
 
