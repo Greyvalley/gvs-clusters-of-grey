@@ -15,9 +15,9 @@
   // KAI: To add/remove/reorder songs, edit this list. Put the MP3 in assets/audio/.
   // `secs` is a fallback length shown before the file loads; the real length is read from the file.
   const TRACKS = [
-    { title: 'One Last Sea of Orange',       src: 'assets/audio/one-last-sea-of-orange.mp3',    secs: 67.5 },
-    { title: 'Thunder Under Stone',          src: 'assets/audio/thunder-under-stone.mp3',       secs: 39.9 },
-    { title: 'Where the Light Finds You',    src: 'assets/audio/where-the-light-finds-you.mp3', secs: 58 },
+    { title: 'One Last Sea of Orange',       src: 'assets/audio/one-last-sea-of-orange.mp3',    secs: 67.5, spotify: 'https://open.spotify.com/track/3YN00iEcteXZdOZ9awJTVY' },
+    { title: 'Thunder Under Stone',          src: 'assets/audio/thunder-under-stone.mp3',       secs: 39.9, spotify: 'https://open.spotify.com/track/15AQiczxFVzZ9eaalplgvD' },
+    { title: 'Where the Light Finds You',    src: 'assets/audio/where-the-light-finds-you.mp3', secs: 58, spotify: 'https://open.spotify.com/track/5bPYmIYoK6RIUHgTBOV56C' },
     { title: 'Taste of Life',                src: 'assets/audio/taste-of-life.mp3',             secs: 65 },
     { title: 'Mule Kick Moon (Hoodoo Hood)', src: 'assets/audio/mule-kick-moon.mp3',            secs: 34.3 },
   ];
@@ -65,6 +65,8 @@
     $('status').textContent = playing ? '● Now playing' : 'Paused';
     $('counter').textContent = `${pad(i + 1)} / ${pad(TRACKS.length)}`;
     $('nowTitle').textContent = t.title;
+    const sp = $('spotifyLink');
+    if (t.spotify) { sp.href = t.spotify; sp.hidden = false; } else { sp.hidden = true; }
     $('length').textContent = fmt(t.secs);
     $('playBtn').textContent = playing ? '❚❚ Pause' : '▶ Play';
     barsEl.classList.toggle('playing', playing);
